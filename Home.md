@@ -2,6 +2,8 @@
 
 rigger是一个项目环境搭建工具，用于解决多人开发时的统一环境配置问题
 
+本项目的demo请见项目中的[demo](https://github.com/Andals/rigger/tree/master/demo)目录中的内容
+
 # 使用方法
 
 需要[gpm](https://github.com/Andals/gpm)
