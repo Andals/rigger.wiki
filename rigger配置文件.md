@@ -84,3 +84,32 @@ total 12
 ```
 
 # action.json
+
+通过模版生成项目所需要的配置文件后，通常会还需要有些初始化类型的操作，如临时目录的创建、webserver的重启等，这个配置文件就用于定义这些方面的行为
+
+## 示例说明
+
+```
+{
+    "mkdir": [    //这里定义目录的创建
+    {
+        "dir": "${PRJ_HOME}/tmp",      //要创建的目录名称
+        "mask": "777",                 //目录权限
+        "sudo": false                  //是否sudo创建
+    },
+    {
+        "dir": "${PRJ_HOME}/logs/front",
+        "mask": "777",
+        "sudo": false
+    },
+    {
+        "dir": "${PRJ_HOME}/logs/task",
+        "mask": "755",
+        "sudo": false
+    }
+    ],
+    "exec": [       //这里定义哪些命令会被执行
+        "${NGX_EXEC_PREFIX} -s reload"
+    ]
+}
+```
