@@ -52,12 +52,12 @@ total 12
 }
 ```
 
-## 详细说明
+## 重点说明
 
 - 定义的值，请都使用字符串的方式，如"true"，"1"
 - ${varName}取值时，如果没有在本配置中定义，会尝试从用户的环境变量中获取该值
 - `__ARG__(argName)`，这个值是rigger执行时用户通过argName=value这种方式指定的
-- __MATH__(lvalue[+-*/]rvalue)，这个值的结果是lvalue和rvalue的运算结果
+- `__MATH__(lvalue[+-*/]rvalue)`，这个值的结果是lvalue和rvalue的运算结果
 
 # tpl.json
 
