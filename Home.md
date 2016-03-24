@@ -31,6 +31,6 @@ rigger -rconfDir=/home/ligang/go/src/rigger/demo/conf/rigger/ prjHome=/home/liga
 
 示例中的参数说明：
 
-- -rconfDir：放置rigger配置文件的目录，请用绝对路径
+- -rconfDir：必选参数，放置rigger配置文件的目录，请用绝对路径
 
-- prjHome：配置文件[var.json](https://github.com/Andals/rigger/wiki/rigger%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6#varjson)中会用到
+- prjHome：可选，和项目相关，这里是因为demo的配置文件[var.json](https://github.com/Andals/rigger/wiki/rigger%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6#varjson)中会用到
