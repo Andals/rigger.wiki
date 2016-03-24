@@ -55,6 +55,7 @@ total 12
 ## 重点说明
 
 - 定义的值，请都使用字符串的方式，如"true"，"1"
+- 定义的值如果是路径，请使用绝对路径
 - ${varName}取值时，如果没有在本配置中定义，会尝试从用户的环境变量中获取该值
 - `__ARG__(argName)`，这个值是rigger执行时用户通过argName=value这种方式指定的
 - `__MATH__(lvalue[+-*/]rvalue)`，这个值的结果是lvalue和rvalue的运算结果，目前支持+-*/
@@ -67,11 +68,11 @@ total 12
 
 ```
 {
-    "server_conf": {
-        "tpl": "${SERVER_CONF_TPL}",
-        "dst": "${SERVER_CONF_DST}",
-        "ln": "${SERVER_CONF_LN}",
-        "sudo": false
+    "server_conf": {                        //server_conf只是一个标识，没有特别的意义
+        "tpl": "${SERVER_CONF_TPL}",        //模版文件路径
+        "dst": "${SERVER_CONF_DST}",        //通过模版生成的文件路径
+        "ln": "${SERVER_CONF_LN}",          //如需对生成文件做软链，这里设置软链路径
+        "sudo": false                       //做软链时是否需要sudo
     },
     "front_http_conf": {
         "tpl": "${FRONT_HTTP_CONF_TPL}",
