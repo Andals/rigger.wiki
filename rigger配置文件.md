@@ -12,7 +12,7 @@ total 12
 
 # var.json
 
-每个人的开发环境都会有不同的地方，例如：路径、port等，可以通过在这个配置文件中定义一些变量来解决这些不同，从而做到配置的统一
+每个人的开发环境都会有不同的地方，例如：路径、port等，可以通过在这个配置文件中定义一些变量，然后在模版中使用的方式来解决这些不同，从而做到配置的统一
 
 ## 示例说明
 
@@ -60,5 +60,26 @@ total 12
 - `__MATH__(lvalue[+-*/]rvalue)`，这个值的结果是lvalue和rvalue的运算结果，目前支持+-*/
 
 # tpl.json
+
+定义模版文件的解析
+
+## 示例说明
+
+```
+{
+    "server_conf": {
+        "tpl": "${SERVER_CONF_TPL}",
+        "dst": "${SERVER_CONF_DST}",
+        "ln": "${SERVER_CONF_LN}",
+        "sudo": false
+    },
+    "front_http_conf": {
+        "tpl": "${FRONT_HTTP_CONF_TPL}",
+        "dst": "${FRONT_HTTP_CONF_DST}",
+        "ln": "${FRONT_HTTP_CONF_LN}",
+        "sudo": true 
+    }
+}
+```
 
 # action.json
