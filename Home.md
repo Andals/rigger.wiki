@@ -21,8 +21,13 @@ andals-gpm install
 
 首先，需要填写指导rigger执行所需要的配置文件，详见：[rigger配置文件](https://github.com/Andals/rigger/wiki/rigger%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6)
 
-运行：
+示例运行：
 
 ```
 rigger -rconfDir=/home/ligang/go/src/rigger/demo/conf/rigger/ prjHome=/home/ligang/go/src/rigger/demo
 ```
+
+示例中的参数说明：
+
+-rconfDir：放置rigger配置文件的目录，请用绝对路径
+prjHome：配置文件[var.json](https://github.com/Andals/rigger/wiki/rigger%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6#varjson)中会用到
