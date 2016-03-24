@@ -75,7 +75,7 @@ total 12
     "server_conf": {                        //server_conf只是一个标识，没有特别的意义
         "tpl": "${SERVER_CONF_TPL}",        //模版文件路径
         "dst": "${SERVER_CONF_DST}",        //通过模版生成的文件路径
-        "ln": "${SERVER_CONF_LN}",          //如需对生成文件做软链，这里设置软链路径
+        "ln": "${SERVER_CONF_LN}",          //如需对生成文件做软链，这里设置软链路径，不需要则不设置
         "sudo": false                       //做软链时是否需要sudo
     },
     "front_http_conf": {
