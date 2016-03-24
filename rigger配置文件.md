@@ -113,7 +113,7 @@ total 12
     }
     ],
     "exec": [       //这里定义哪些命令会被执行
-        "${NGX_EXEC_PREFIX} -s reload"
+        "${NGX_EXEC_PREFIX} -s reload"      //要执行的命令
     ]
 }
 ```
