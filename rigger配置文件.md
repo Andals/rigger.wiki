@@ -1,4 +1,56 @@
+# 概述
+
+rigger的执行过程，通过一些配置文件来指定，请讲这些配置文件统一放置在一个目录下，如：
+
+```
+ligang@vbox02 ~ $ ls -l /home/ligang/go/src/rigger/demo/conf/rigger/
+total 12
+-rw-r--r--. 1 ligang wheel  373 Mar 24 14:47 action.json
+-rw-r--r--. 1 ligang wheel  337 Mar 24 14:47 tpl.json
+-rw-r--r--. 1 ligang wheel 1125 Mar 24 14:47 var.json
+```
+
 # var.json
+
+每个人的开发环境都会有不同的地方，例如：路径、port等，可以通过在这个配置文件中定义一些变量来解决这些不同，从而做到配置的统一
+
+示例：
+
+```
+{
+    "IS_DEV": "true",          //IS_DEV即是定义的变量名，可以在配置文件中及模版文件中用到
+    "USER": "${USER}",         //${USER}是使用变量的语法：${varName}
+    "PRJ_NAME": "rdemo",
+    "PRJ_HOME": "__ARG__(prjHome)", //这里使用rigger命令行执行时用户指定的参数值prjHome
+
+    "PRJ_CONF_ROOT": "${PRJ_HOME}/conf",
+    "TPL_CONF_ROOT": "${PRJ_CONF_ROOT}/rigger/tpl",
+    "NGX_DATA_ROOT": {                  //每个人的开发环境都可能不同，可以通过这种形式区分
+        "ligang": "/data/nginx",        //这里是指用户ligang执行时的值
+        "default": "/usr/local/nginx"   //没有特殊定义，则用户执行时的值
+    },
+
+    "FRONT_DOMAIN": "${USER}.rdemo.com",
+    "FRONT_ACCESS_LOG": "${PRJ_NAME}_front_${USER}.log",
+    "FRONT_ERROR_LOG": "${PRJ_NAME}_front_${USER}_error.log",
+    "FRONT_HTTP_CONF_TPL": "${TPL_CONF_ROOT}/tpl_front_httpd.conf.ngx",
+    "FRONT_HTTP_CONF_DST": "${PRJ_CONF_ROOT}/http/${USER}_front_http.conf.ngx",
+    "FRONT_HTTP_CONF_LN": "${NGX_DATA_ROOT}/conf/include/${FRONT_DOMAIN}.conf",
+
+    "ACCESS_LOG_BUFFER": "1k",
+    "NGX_PORT": "80",
+    "GO_PORT": "__MATH__(6000+${UID})",    //这里的值通过数学运算获得
+
+    "SERVER_CONF_TPL": "${TPL_CONF_ROOT}/tpl_server_conf.json",
+    "SERVER_CONF_DST": "${PRJ_CONF_ROOT}/server/${USER}_server_conf.json",
+    "SERVER_CONF_LN": "${PRJ_CONF_ROOT}/server_conf.json",
+
+    "NGX_EXEC_PREFIX": {      //依旧是不同用户环境的区分
+        "ligang": "/usr/local/bin/dexec nginx",
+        "default": "sudo /usr/local/nginx/sbin/nginx"
+    }
+}
+```
 
 # tpl.json
 
