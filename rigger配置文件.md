@@ -64,9 +64,9 @@ total 12
 
 定义模版文件的解析，模版文件使用的demo中的tpl：
 
-[server_conf](https://github.com/Andals/rigger/blob/master/demo%2Fconf%2Frigger%2Ftpl%2Ftpl_server_conf.json)
+[tpl_server_conf.json](https://github.com/Andals/rigger/blob/master/demo%2Fconf%2Frigger%2Ftpl%2Ftpl_server_conf.json)
 
-[front_http_conf](https://github.com/Andals/rigger/blob/master/demo%2Fconf%2Frigger%2Ftpl%2Ftpl_front_httpd.conf.ngx)
+[tpl_front_httpd.conf.ngx](https://github.com/Andals/rigger/blob/master/demo%2Fconf%2Frigger%2Ftpl%2Ftpl_front_httpd.conf.ngx)
 
 ## 示例说明
 
