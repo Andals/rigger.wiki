@@ -1,6 +1,6 @@
 # 概述
 
-rigger的执行过程，通过一些配置文件来指定，请讲这些配置文件统一放置在一个目录下，如：
+rigger的执行过程，通过下面提到的一些配置文件来指定，请将这些配置文件统一放置在一个目录下，如：
 
 ```
 ligang@vbox02 ~ $ ls -l /home/ligang/go/src/rigger/demo/conf/rigger/
